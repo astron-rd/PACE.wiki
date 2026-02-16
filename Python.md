@@ -2,7 +2,7 @@ Python is an interpreted programming language know for its ease of use and low b
 
 ## Automation & Frameworks
 
-While Python's language philosophy is that their should only be one way to do something, ironically, its tools, automation and frameworks are extremely fragmented.
+While Python's language philosophy is that there should only be one way to do something, ironically, its tools, automation and frameworks are extremely fragmented.
 
 Here is a TL;DR:
 
