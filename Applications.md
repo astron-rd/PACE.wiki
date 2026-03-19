@@ -116,9 +116,10 @@ The PACE reference application implements a simplified version of IDG to focus o
 
 ## References
 
-- [1] van der Tol, S., Veenboer, B., Offringa, A.R. (2018). *Image Domain Gridding: a fast method for convolutional resampling of visibilities.* A&A 616, A27.
-- [19] Bhatnagar, S., Cornwell, T.J., Golap, K., Uson, J.M. (2008). *Correcting direction-dependent gains in the deconvolution of radio interferometric images.* A&A 487, 419–429.
-- [21] Cornwell, T.J., Golap, K., Bhatnagar, S. (2008). *The noncoplanar baselines effect in radio interferometry.* IEEE J. Sel. Topics Signal Process. 2(5), 647–657.
-- [31] Offringa, A.R. et al. (2014). *WSClean: an implementation of a fast, generic wide-field imager for radio astronomy.* MNRAS 444, 606–619.
+- van der Tol, S., Veenboer, B., Offringa, A.R. (2018). *Image Domain Gridding: a fast method for convolutional resampling of visibilities.* A&A 616, A27.
+- Bhatnagar, S., Cornwell, T.J., Golap, K., Uson, J.M. (2008). *Correcting direction-dependent gains in the deconvolution of radio interferometric images.* A&A 487, 419–429.
+- Cornwell, T.J., Golap, K., Bhatnagar, S. (2008). *The noncoplanar baselines effect in radio interferometry.* IEEE J. Sel. Topics Signal Process. 2(5), 647–657.
+- Offringa, A.R. et al. (2014). *WSClean: an implementation of a fast, generic wide-field imager for radio astronomy.* MNRAS 444, 606–619.
+- ASTRON idg repository. https://git.astron.nl/RD/idg
 
 ---
