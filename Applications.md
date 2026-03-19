@@ -15,7 +15,7 @@ The current PACE applications are:
 
 # Image-Domain Gridding
 
-## Background: Radio Astronomical Imaging
+## Background
 
 Radio telescopes detect electromagnetic waves from sources in the universe and use them to construct sky maps showing the positions, intensity, and polarization of those sources. Modern radio telescopes are typically aperture synthesis arrays: collections of receivers whose signals are combined to synthesise a large effective aperture. Examples include LOFAR and SKA1-Low (dipole antenna arrays, ~100 MHz) and the VLA, MeerKAT, and SKA1-Mid (dish arrays, $\ge$ 1 GHz).
 
