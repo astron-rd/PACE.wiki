@@ -24,7 +24,7 @@ dm_start = 2.0
 dm_end = 100.0
 ```
 
-**Input Data Generation**
+**Input data generation**
 
 Create synthetic test data with embedded dispersed pulse signal.
 
@@ -57,7 +57,7 @@ Convert float input to storage format. Float values are quantized to 8-bit unsig
 byte input[nsamps * nchans]
 ```
 
-**Intermediate Dimensions**
+**Intermediate dimensions**
 
 Compute output dimensions accounting for dispersion delay.
 
@@ -66,7 +66,7 @@ max_delay = dm_list[dm_count - 1] * delay_table[nchans - 1]  # largest dispersio
 nsamps_computed = nsamps - max_delay  # number of valid output samples
 ```
 
-**FFT Length Calculations**
+**FFT length calculations**
 
 Compute FFT buffer sizes with zero-padding:
 
@@ -76,7 +76,7 @@ nsamp_fft = round_up(nsamps + 1, 16384)  # actual FFT length (zero-padded to mul
 nsamp_padded = round_up(nsamp_fft + 1, 1024)  # buffer size (holds nfreq complex = 2*nfreq floats)
 ```
 
-**Preprocessing: Transpose and Format Conversion**
+**Preprocessing: transpose and format conversion**
 
 Rearrange data layout and convert from 8-bit to float for FFT processing.
 
@@ -87,14 +87,14 @@ float data_nu[nchans * nsamp_padded]    # [channel][time], time dimension is pad
 float data_dm[ndm * nsamp_padded]       # [dm][time], time dimension is padded
 ```
 
-Transpose from `(time, channel)` to `(channel, time)` layout and convert from 8-bit to float. After transpose, only the first `nsamps` time samples are filled, rest is zero-padded.
+Transpose from `(time, channel)` to `(channel, time)` layout and convert from 8-bit to float. After transpose, only the first `nsamps` time samples are filled, the rest is zero-padded.
 
 ```
 dst[channel, time] = (src[time, channel] - 127.5) / nchans
 transpose_data(nchans, nsamps, nchans, nsamp_padded, 127.5, nchans, input, data_nu)
 ```
 
-**Frequency Domain Transform**
+**Frequency domain transform**
 
 Convert time-domain data to frequency domain to enable fast dedispersion.
 
@@ -114,13 +114,13 @@ fft_r2c_inplace(nsamp_fft, nchans, nsamp_padded, data_nu)
 
 Core algorithm: apply dispersion correction by summing frequency components across channels with frequency-dependent phase shifts.
 
-Apply frequency-domain dedispersion kernels:
+Apply frequency-domain dedispersion kernel:
 
 ```
-dedisperse_optimized(ndm, nfreq, nchans,
-                     dt, spin_frequencies, dm_list, delay_table,
-                     nsamp_padded/2, nsamp_padded/2,  # strides in complex elements
-                     (complex<float>*)data_nu, (complex<float>*)data_dm)
+dedisperse(ndm, nfreq, nchans,
+           dt, spin_frequencies, dm_list, delay_table,
+           nsamp_padded/2, nsamp_padded/2,  # strides in complex elements
+           (complex<float>*)data_nu, (complex<float>*)data_dm)
 ```
 
 For each DM and frequency, we compute the complex sum across all channels with appropriate phase shifts. The phase shift (phasor) accounts for the dispersion delay at each channel.
@@ -132,7 +132,7 @@ Strides are in units of `complex<float>`:
 
 **Inverse Frequency Domain Transform**
 
-Convert dedispersed data back to time domain.
+Convert dedispersed data back to the time domain.
 
 Perform in-place Complex-to-Real FFT of length `nsamp_fft` (not `nsamp_padded`!):
 
@@ -140,13 +140,13 @@ Perform in-place Complex-to-Real FFT of length `nsamp_fft` (not `nsamp_padded`!)
 fft_c2r_inplace(nsamp_fft, ndm, nsamp_padded, data_dm)
 ```
 
-- Input: `data_dm` contains nfreq complex values per DM (rest is zero from initialization)
+- Input: `data_dm` contains nfreq complex values per DM (rest is zero from initialisation)
 - Output: `nsamp_fft` real values per DM (zero-padded to `nsamp_padded`)
 - Batch size: `ndm` (process all output DMs)
 - Stride: `nsamp_padded` floats between DMs
 - Note: The FFT length is `nsamp_fft` (not `nsamp_padded`), so only the first `nsamp_fft` time samples are computed, the remaining padded region is undefined
 
-**Copy Output (trimmed to valid region)**
+**Copy output (trimmed to valid region)**
 
 Extract the valid output region, discarding samples corrupted by dispersion delay edge effects.
 
@@ -165,11 +165,11 @@ copy_data(ndm, nsamps_computed, nsamp_padded, nsamps_computed, data_dm, output)
 - We drop the last `max_delay` samples, which depend on data beyond the observed time window
 - This avoids edge effects from delay alignment near the end of the buffer
 
-**Buffer visualization**
+**Buffer visualisation**
 
 This view shows one row of each 2D buffer (one channel or one DM), how wide it is in samples/elements, and which part is consumed by each step.
 
-Note: bars are schematic (not exact scale); they show relative used vs padded/discarded regions.
+Note: bars are schematic (not exact scale); they show the relative used vs padded/discarded regions.
 
 Legend:
 
