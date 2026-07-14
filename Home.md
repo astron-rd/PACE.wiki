@@ -314,3 +314,8 @@ The PACE reference application focuses on the Fourier-domain dedispersion algori
 
 - Bassa, C. G., Romein, J. W., Veenboer, B., van der Vlugt, S., Wijnholds, S. J. (2022). Fourier-domain dedispersion. A&A 657, A46.
 - ASTRON dedisp repository. https://git.astron.nl/RD/dedisp
+
+# Dissemination
+
+1. You don't know JAX, Presentation on JAX all-sky imaging. - June 16 2026 - ASTRON, Dwingeloo - [PDF](https://nextcloud.dantalion.nl/s/dTHeJ2t5JgmXKeR)
+2. You don't know JAX - April 23 2026 - Researchable, Groningen
