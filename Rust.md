@@ -10,3 +10,34 @@ Rust is an interesting language for the PACE project because of the following pr
 - Memory and data-race safe parallelization if parallel iterators are not applicable.
 - Excellent build system and library ecosystem.
 - Easy FFI integration with C and C++ code.
+- Trivial library management using cargo.
+
+## Parallelization
+
+Rust contains many different concepts to organize parallelism both in the standard library and through (library) crates. Below we briefly discuss some of the most powerful concepts followed by a brief section on some current crates.
+
+### Thread scope
+
+Within Rust the lifetime of objects as well as exclusive ownership need to be guaranteed. This allows Rust to perform memory safety without a garbage collector. However, the semantics of moving objects into threads complicates returning that object to the caller once the thread has joined. Similarly, providing a reference to an object for a thread might result in the reference outlasting the lifetime of the object.
+
+For this the concept of thread scopes is introduced. Both in several crates as well as in the standard library. With these scopes the lifetime of threads is guaranteed and so objects can be used within them. The lifetime of all threads spawned within the scope is guaranteed to be over when the scope closes.
+
+```Rust
+fn processor(work: &mut [_]) {
+  thread::scope(|s| {
+    for item in work.into_iter() {
+      s.spawn(move || {
+        process(item);
+      }
+    }
+  }
+}
+```
+
+### Chunk
+
+In traditional
+
+### Channels
+
+### Iterators
