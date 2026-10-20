@@ -105,3 +105,27 @@ fn processor(work: &mut [_]) {
 
 Below is an overview of crates of some common crates that can be used to parallelize workloads. This list does not attempt to be exhausting and will not be updated (2026-10-20).
 
+General threading & parallelization crates:
+
+1. [Crossbeam](https://docs.rs/crossbeam/latest/crossbeam/)
+2. [Rayon](https://docs.rs/rayon/latest/rayon/)
+
+Specialized concurrency constructs:
+
+1. [parking_lot](https://docs.rs/parking_lot/latest/parking_lot/)
+2. [spin](https://docs.rs/spin/latest/spin/)
+3. [thread_local](https://docs.rs/thread_local/latest/thread_local/)
+4. [ringbuf](https://docs.rs/ringbuf/latest/ringbuf/)
+5. [dashmap](https://docs.rs/dashmap/latest/dashmap/)
+
+Overview of Channel crates:
+
+| Crate                                        | SPSC | MPSC | SPMC | MPMC |
+|----------------------------------------------|------|------|------|------|
+| [crossbeam](https://lib.rs/crates/crossbeam) |      |      |      | X    |
+| [Flume](https://lib.rs/crates/flume)         |      | X    |      | X    |
+| [Kanal](https://lib.rs/crates/kanal)         |      |      |      | X    |
+| [oneshot](https://lib.rs/crates/oneshot)     | X    |      |      |      |
+| [crossfire](https://lib.rs/crates/crossfire) | X    | X    |      | X    |
+| [bus](https://lib.rs/crates/bus)             |      | X    |      |      |
+
