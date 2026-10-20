@@ -36,7 +36,23 @@ fn processor(work: &mut [_]) {
 
 ### Chunk
 
-Native functions for clean work division across number of elements
+Rust has built in functions to operate on slices that work equally well for Arrays and Vectors. The most predominant is an equal work division iterator with the last slice being the smallest if the work is not divisible by the chosen chunk size. These functions are `chunks` and `chunks_mut`. Additionally methods like `chunks_exact` and `rchunks` exist.
+
+These mechanism of work division in Rust are highly favorable to distribute the work across threads and nodes (sharding).
+
+```Rust
+fn processor(work: &mut [_]) {
+  let n_workers = num_cpus::get()
+  let chunks: Vec<&mut [_]> = work.chunks_mut(n_workers).collect();
+  thread::scope(|s| {
+    for chunk in chunks.into_iter() {
+      s.spawn(move || {
+        process(chunk);
+      }
+    }
+  }
+}
+```
 
 ### Channels
 
