@@ -90,4 +90,18 @@ fn processor(work: &mut [_]) {
 
 ### Iterators
 
-Native powerful iterator functions, easily extended using traits, allows for parallel iterators
+Through Rust [extension traits](https://rust-lang.github.io/rfcs/0445-extension-trait-conventions.html) we can add additional operators to existing types. Used by [Rayon](https://docs.rs/rayon/latest/rayon/) to add parallel iterators that can be applied to slices, Arrays and Vectors. Notable new iterators include `par_chunks` and `par_iter` where one is the chunked and the other the element wise iterator respectively.
+
+```Rust
+fn processor(work: &mut [_]) {
+  let n_workers = num_cpus::get();
+  work.par_chunks_mut(n_workers).for_each(|band| {
+    process(band);
+  });
+}
+```
+
+### Parallelization Crates
+
+Below is an overview of crates of some common crates that can be used to parallelize workloads. This list does not attempt to be exhausting and will not be updated (2026-10-20).
+
