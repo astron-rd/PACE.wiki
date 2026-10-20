@@ -20,7 +20,7 @@ Rust contains many different concepts to organize parallelism both in the standa
 
 Within Rust the lifetime of objects as well as exclusive ownership need to be guaranteed. This allows Rust to perform memory safety without a garbage collector. However, the semantics of moving objects into threads complicates returning that object to the caller once the thread has joined. Similarly, providing a reference to an object for a thread might result in the reference outlasting the lifetime of the object.
 
-For this the concept of thread scopes is introduced. Both in several crates as well as in the standard library. With these scopes the lifetime of threads is guaranteed and so objects can be used within them. The lifetime of all threads spawned within the scope is guaranteed to be over when the scope closes.
+To address this thread scopes are introduced. Both in several crates as well as in the standard library. With these scopes the lifetime of threads is guaranteed and so objects can be used within them safely. The lifetime of all threads spawned within the scope is guaranteed to be over when the scope closes. Should the threads fail to join the scope will block indefinitely.
 
 ```Rust
 fn processor(work: &mut [_]) {
@@ -36,8 +36,12 @@ fn processor(work: &mut [_]) {
 
 ### Chunk
 
-In traditional
+Native functions for clean work division across number of elements
 
 ### Channels
 
+High level communication primitive, acts like Queue but includes termination signaling, thread-safety and avoids need for timers in loops.
+
 ### Iterators
+
+Native powerful iterator functions, easily extended using traits, allows for parallel iterators
