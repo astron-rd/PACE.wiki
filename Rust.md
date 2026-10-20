@@ -42,7 +42,7 @@ These mechanism of work division in Rust are highly favorable to distribute the 
 
 ```Rust
 fn processor(work: &mut [_]) {
-  let n_workers = num_cpus::get()
+  let n_workers = num_cpus::get();
   let chunks: Vec<&mut [_]> = work.chunks_mut(n_workers).collect();
   thread::scope(|s| {
     for chunk in chunks.into_iter() {
@@ -58,7 +58,36 @@ Work distributed in chunks can better utilize CPU L1 and L2 caches by tuning the
 
 ### Channels
 
-High level communication primitive, acts like Queue but includes termination signaling, thread-safety and avoids need for timers in loops.
+Channels are FIFO message queues using tx & rx pairs with additional primitives. Beyond their basic function they allow to signal termination through the closing of the tx channels. Channels can be cloned allowing for multi-producer and or multi-producer setups. Effectively, channels combine queues with other language constructs like conditions or atomic variables in one cohesive package.
+
+```Rust
+fn processor(work: &mut [_]) {
+  let n_workers = num_cpus::get();
+  thread::scope(|s| {
+    // Input channel for data between threads
+    let (in_tx, in_rx) = std::sync::mpmc::channel();
+
+    // Single Producer
+    for band in bands.into_iter() {
+      in_tx.send(band).expect("Can't send data to thread");
+    }
+
+    // Closes channel since in_tx is only copy
+    drop(in_tx);
+
+    // multi consumer threadpool
+    for _ in 0..n_workers {
+      let t_rx = in_rx.clone();
+      s.spawn(move || {
+        // tx_rx.recv() will return Err when channel closed
+        while let Ok(work) = t_rx.recv() {
+          process(work);
+        }
+      });
+    }
+  });
+}
+```
 
 ### Iterators
 
