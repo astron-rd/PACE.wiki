@@ -64,7 +64,6 @@ Channels are FIFO message queues using tx & rx pairs with additional primitives.
 fn processor(work: &mut [_]) {
   let n_workers = num_cpus::get();
   thread::scope(|s| {
-    // Input channel for data between threads
     let (in_tx, in_rx) = std::sync::mpmc::channel();
 
     // Single Producer
